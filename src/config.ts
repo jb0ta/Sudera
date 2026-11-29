@@ -1,7 +1,7 @@
 export const site = {
   name: 'Sudera',
   descriptor: 'Centro de Formação',
-  tagline: 'Formação certificada em Tecnologia e IA · Algarve',
+  tagline: 'Formação em Tecnologia e IA · Algarve',
   email: 'geral@sudera.pt', // placeholder until the domain exists
   phone: '',
   address: 'Algarve, Portugal',
