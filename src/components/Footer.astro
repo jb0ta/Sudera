@@ -1,0 +1,23 @@
+---
+import { site, nav, url } from '../config';
+const year = new Date().getFullYear();
+---
+<footer class="mt-20 bg-navy text-white/80">
+  <div class="container-site grid gap-8 py-12 text-sm sm:grid-cols-3">
+    <div>
+      <p class="font-serif text-lg tracking-[0.18em] text-white">SUDERA</p>
+      <p class="mt-1">{site.descriptor}</p>
+      <p class="mt-3 text-white/60">{site.tagline}</p>
+    </div>
+    <ul class="space-y-1">
+      {nav.map((item) => <li><a href={url(item.href)} class="hover:text-white">{item.label}</a></li>)}
+    </ul>
+    <div class="space-y-1">
+      <p>{site.address}</p>
+      <p><a href={`mailto:${site.email}`} class="hover:text-white">{site.email}</a></p>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <p class="container-site py-4 text-xs text-white/50">© {year} Sudera Formação, Lda.</p>
+  </div>
+</footer>
