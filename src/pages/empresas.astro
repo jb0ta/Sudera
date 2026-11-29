@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../config';
+---
+<Base title="Empresas" description="Formação certificada em tecnologia e IA para equipas de empresas no Algarve.">
+  <section class="bg-white">
+    <div class="container-site py-16">
+      <h1 class="text-4xl">Formação para empresas</h1>
+      <p class="mt-4 max-w-2xl text-lg text-ink/70">Cursos à medida para equipas, nas vossas instalações, nas nossas ou online, com certificado para cada formando.</p>
+    </div>
+  </section>
+  <section class="container-site grid gap-8 py-14 sm:grid-cols-2">
+    <div>
+      <h2 class="text-xl">Ajustada à vossa equipa</h2>
+      <p class="mt-2 text-sm text-ink/70">Partimos do trabalho real da equipa e construímos o curso à volta disso.</p>
+    </div>
+    <div>
+      <h2 class="text-xl">Horas de formação obrigatória</h2>
+      <p class="mt-2 text-sm text-ink/70">A formação certificada conta para as horas anuais de formação a que cada trabalhador tem direito.</p>
+    </div>
+    <div>
+      <h2 class="text-xl">Calendário flexível</h2>
+      <p class="mt-2 text-sm text-ink/70">Sessões planeadas em função da operação, incluindo fora da época alta.</p>
+    </div>
+    <div>
+      <h2 class="text-xl">Um só interlocutor</h2>
+      <p class="mt-2 text-sm text-ink/70">Do diagnóstico ao certificado, tratamos de toda a documentação.</p>
+    </div>
+  </section>
+  <section class="container-site">
+    <a href={url('contacto/?assunto=empresa')} class="btn">Pedir proposta</a>
+  </section>
+</Base>

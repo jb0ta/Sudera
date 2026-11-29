@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config';
+const active = site.formEndpoint !== '';
+---
+<Base title="Contacto" description="Fale com a Sudera - Centro de Formação.">
+  <section class="container-site grid gap-12 py-16 lg:grid-cols-3">
+    <div>
+      <h1 class="text-4xl">Contacto</h1>
+      <p class="mt-4 text-ink/70">Diga-nos o que procura e respondemos com brevidade.</p>
+      <p class="mt-6 text-sm"><a href={`mailto:${site.email}`} class="text-navy hover:underline">{site.email}</a></p>
+      <p class="mt-1 text-sm text-ink/70">{site.address}</p>
+    </div>
+    <form method="post" action={active ? site.formEndpoint : undefined} class="space-y-4 border border-line bg-white p-6 lg:col-span-2">
+      <div class="grid gap-4 sm:grid-cols-2">
+        <label class="block text-sm">Nome<input name="nome" required class="mt-1 w-full border border-line px-3 py-2" /></label>
+        <label class="block text-sm">Email<input name="email" type="email" required class="mt-1 w-full border border-line px-3 py-2" /></label>
+        <label class="block text-sm">Telefone<input name="telefone" type="tel" class="mt-1 w-full border border-line px-3 py-2" /></label>
+        <label class="block text-sm">Empresa<input name="empresa" class="mt-1 w-full border border-line px-3 py-2" /></label>
+      </div>
+      <label class="block text-sm">Mensagem<textarea name="mensagem" rows="5" required class="mt-1 w-full border border-line px-3 py-2"></textarea></label>
+      <input type="hidden" name="curso" id="curso" />
+      <!-- honeypot: humans leave it empty -->
+      <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+      <label class="flex gap-2 text-xs text-ink/70"><input type="checkbox" required /> Aceito que os meus dados sejam usados para responder a este pedido.</label>
+      {active
+        ? <button type="submit" class="btn">Enviar</button>
+        : <p class="text-sm text-accent">Formulário ainda não ativo. Contacte-nos por email.</p>}
+    </form>
+  </section>
+  <script is:inline>
+    const p = new URLSearchParams(location.search);
+    const c = p.get('curso') || p.get('assunto');
+    if (c) document.getElementById('curso').value = c;
+  </script>
+</Base>

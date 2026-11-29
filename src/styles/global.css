@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #14202e;
+  --color-navy: #1c2f4a;
+  --color-stone: #f5f2ec;
+  --color-line: #ddd6c9;
+  --color-accent: #b5862f;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4 Variable", Georgia, serif;
+}
+
+body { @apply bg-stone text-ink font-sans antialiased; }
+h1, h2, h3 { @apply font-serif text-navy; }
+.container-site { @apply mx-auto max-w-5xl px-6; }
+.btn { @apply inline-block rounded-sm bg-navy px-5 py-3 text-sm font-medium tracking-wide text-white hover:bg-ink; }
+.btn-outline { @apply inline-block rounded-sm border border-navy px-5 py-3 text-sm font-medium tracking-wide text-navy hover:bg-navy hover:text-white; }
