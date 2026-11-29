@@ -23,7 +23,3 @@ ordem: 1
 3. **Aplicações práticas** — escrita, resumo, folhas de cálculo e pesquisa.
 4. **Uso responsável** — dados pessoais, RGPD e verificação de resultados.
 5. **Projeto final** — aplicar o que se aprendeu a um caso do próprio trabalho.
-
-## Certificação
-
-No final, os formandos que concluam o curso com aproveitamento recebem certificado de formação profissional.
