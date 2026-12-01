@@ -8,7 +8,8 @@ const active = site.formEndpoint !== '' && site.turnstileSiteKey !== '';
     <div>
       <h1 class="text-4xl">Contacto</h1>
       <p class="mt-4 text-ink/70">Diga-nos o que procura e respondemos com brevidade.</p>
-      <p class="mt-6 text-sm"><a href={`mailto:${site.email}`} class="text-navy hover:underline">{site.email}</a></p>
+      <p class="mt-6 text-sm"><a href={`tel:+351${site.phone.replace(/\s/g, '')}`} class="text-navy hover:underline">{site.phone}</a></p>
+      <p class="mt-1 text-sm"><a href={`mailto:${site.email}`} class="text-navy hover:underline">{site.email}</a></p>
       <p class="mt-1 text-sm text-ink/70">{site.address}</p>
     </div>
     <form id="contacto-form" method="post" action={active ? site.formEndpoint : undefined} class="space-y-4 border border-line bg-white p-6 lg:col-span-2" novalidate={false}>
@@ -22,13 +23,17 @@ const active = site.formEndpoint !== '' && site.turnstileSiteKey !== '';
       <input type="hidden" name="curso" id="curso" />
       <!-- honeypot: humans leave it empty -->
       <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
-      <label class="flex gap-2 text-xs text-ink/70"><input type="checkbox" required /> <span>Aceito que os meus dados sejam usados para responder a este pedido, nos termos da <a href={url('privacidade/')} class="text-navy underline">política de privacidade</a>.</span></label>
+      <p class="text-xs text-ink/70">Usamos os seus dados apenas para responder a este pedido. Saiba mais na <a href={url('privacidade/')} class="text-navy underline">política de privacidade</a>.</p>
       {active && <div class="cf-turnstile" data-sitekey={site.turnstileSiteKey} data-action="contacto" data-language="pt-PT"></div>}
       {active
         ? <button type="submit" class="btn">Enviar</button>
         : <p class="text-sm text-accent">Formulário ainda não ativo. Contacte-nos por email.</p>}
       <p id="form-status" class="text-sm" role="status" aria-live="polite"></p>
     </form>
+    <div id="form-ok" hidden tabindex="-1" role="status" class="border border-line bg-white p-10 text-center lg:col-span-2">
+      <h2 class="text-3xl">Mensagem enviada</h2>
+      <p class="mt-4 text-ink/80">Obrigado pelo seu contacto. Recebemos o seu pedido e entraremos em contacto consigo brevemente.</p>
+    </div>
   </section>
   {active && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
   <script is:inline define:vars={{ email: site.email }}>
@@ -58,8 +63,11 @@ const active = site.formEndpoint !== '' && site.turnstileSiteKey !== '';
           const j = await r.json().catch(() => ({}));
           if (r.ok && j.ok) {
             form.reset();
-            status.className = 'text-sm text-navy';
-            status.textContent = 'Mensagem enviada. Obrigado, respondemos com brevidade.';
+            form.hidden = true;
+            const ok = document.getElementById('form-ok');
+            ok.hidden = false;
+            ok.focus();
+            return;
           } else {
             throw new Error(String(r.status));
           }

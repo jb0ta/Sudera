@@ -6,8 +6,8 @@ const { curso } = Astro.props;
 const d = curso.data;
 ---
 <a href={url(`cursos/${curso.id}/`)} class="block border border-line bg-white p-6 transition hover:border-navy">
-  <p class="text-xs uppercase tracking-widest text-accent">{d.area}</p>
+  <p class="text-xs uppercase tracking-widest text-accent">{d.area}{d.codigo && <span class="text-ink/50"> · {d.codigo}</span>}</p>
   <h3 class="mt-2 text-xl">{d.titulo}</h3>
   <p class="mt-2 text-sm text-ink/70">{d.resumo}</p>
-  <p class="mt-4 text-xs text-ink/60">{d.horas} horas · {d.modalidade}{d.proximaData && ` · ${d.proximaData}`}</p>
+  <p class="mt-4 text-xs text-ink/60">{[d.preco, d.horas ? `${d.horas} horas` : null, d.modalidade, d.proximaData].filter(Boolean).join(' · ')}</p>
 </a>

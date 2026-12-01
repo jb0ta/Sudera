@@ -14,10 +14,17 @@ const year = new Date().getFullYear();
     </ul>
     <div class="space-y-1">
       <p>{site.address}</p>
+      <p><a href={`tel:+351${site.phone.replace(/\s/g, '')}`} class="hover:text-white">{site.phone}</a></p>
       <p><a href={`mailto:${site.email}`} class="hover:text-white">{site.email}</a></p>
     </div>
   </div>
+  <div class="bg-white">
+    <div class="container-site flex flex-wrap items-center justify-between gap-4 py-5 text-xs text-ink/70">
+      <p>{site.entidadePromotora && `Em parceria com ${site.entidadePromotora}, entidade formadora certificada pela DGERT. `}{site.cofinanciamento}</p>
+      {site.barraCofinanciamento && <img src={url('img/barra-cofinanciamento.png')} alt="Cofinanciado por PESSOAS 2030, Portugal 2030 e União Europeia" class="h-10 w-auto" />}
+    </div>
+  </div>
   <div class="border-t border-white/10">
-    <p class="container-site py-4 text-xs text-white/50">© {year} Sudera Formação, Lda. · <a href={url('privacidade/')} class="hover:text-white">Política de privacidade</a></p>
+    <p class="container-site py-4 text-xs text-white/50">© {year} Sudera Formação, Lda. · <a href={url('privacidade/')} class="hover:text-white">Política de privacidade</a> · <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener" class="hover:text-white">Livro de Reclamações</a></p>
   </div>
 </footer>

@@ -5,11 +5,12 @@ import { glob } from 'astro/loaders';
 const cursos = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/cursos' }),
   schema: z.object({
+    codigo: z.string().optional(),
     titulo: z.string(),
     resumo: z.string(),
     area: z.string(),
-    horas: z.number(),
-    modalidade: z.enum(['Presencial', 'Online', 'Misto']),
+    horas: z.number().optional(),
+    modalidade: z.enum(['Presencial', 'Online', 'Misto']).optional(),
     destinatarios: z.string(),
     objetivos: z.array(z.string()),
     proximaData: z.string().optional(),

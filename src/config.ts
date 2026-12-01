@@ -1,10 +1,16 @@
 export const site = {
   name: 'Sudera',
   descriptor: 'Centro de Formação',
-  tagline: 'Formação em Tecnologia e IA · Algarve',
+  tagline: 'Formação em Tecnologia e Inteligência Artificial',
   email: 'geral@sudera.pt', // placeholder until the domain exists
-  phone: '',
-  address: 'Algarve, Portugal',
+  phone: '966 232 280',
+  address: 'Portugal',
+  // Shown on course pages and in the footer. The official co-financing bar (PESSOAS 2030 + Portugal 2030 + EU emblem)
+  // must come from the Managing Authority; drop it in public/img/barra-cofinanciamento.png and set the flag.
+  // Certified partner that holds the approved PESSOAS 2030 operation. Fill in the name when confirmed.
+  entidadePromotora: '',
+  cofinanciamento: 'Formação cofinanciada pelo PESSOAS 2030, Portugal 2030 e União Europeia.',
+  barraCofinanciamento: false,
   // n8n webhook that receives the contact form, e.g. 'https://n8n.itwithus.com/webhook/sudera-contact'.
   // Cloudflare Turnstile SITE key (public; the secret lives only in n8n).
   // The form goes live only when BOTH are set.
