@@ -29,9 +29,13 @@ const active = site.formEndpoint !== '' && site.turnstileSiteKey !== '';
         : <p class="text-sm text-accent">Formulário ainda não ativo. Contacte-nos por email.</p>}
       <p id="form-status" class="text-sm" role="status" aria-live="polite"></p>
     </form>
+    <div id="form-ok" hidden tabindex="-1" role="status" class="border border-line bg-white p-10 text-center lg:col-span-2">
+      <h2 class="text-3xl">Mensagem enviada</h2>
+      <p class="mt-4 text-ink/80">Obrigado pelo seu contacto. Recebemos o seu pedido e entraremos em contacto consigo brevemente.</p>
+    </div>
   </section>
   {active && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
-  <script is:inline define:vars={{ email: site.email, thanks: url('obrigado/') }}>
+  <script is:inline define:vars={{ email: site.email }}>
     const p = new URLSearchParams(location.search);
     const c = p.get('curso') || p.get('assunto');
     if (c) document.getElementById('curso').value = c;
@@ -58,7 +62,10 @@ const active = site.formEndpoint !== '' && site.turnstileSiteKey !== '';
           const j = await r.json().catch(() => ({}));
           if (r.ok && j.ok) {
             form.reset();
-            location.assign(thanks);
+            form.hidden = true;
+            const ok = document.getElementById('form-ok');
+            ok.hidden = false;
+            ok.focus();
             return;
           } else {
             throw new Error(String(r.status));
