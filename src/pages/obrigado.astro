@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, url } from '../config';
+---
+<Base title="Mensagem enviada" description="A sua mensagem foi enviada à Sudera." noindex>
+  <section class="container-site max-w-2xl py-24 text-center">
+    <h1 class="text-4xl">Mensagem enviada</h1>
+    <p class="mt-6 text-lg text-ink/80">Obrigado pelo seu contacto. Recebemos o seu pedido e entraremos em contacto consigo brevemente.</p>
+    <p class="mt-4 text-sm text-ink/70">Se for urgente, escreva-nos para <a href={`mailto:${site.email}`} class="text-navy underline">{site.email}</a>.</p>
+    <p class="mt-10"><a href={url('')} class="btn">Voltar ao início</a></p>
+  </section>
+</Base>
