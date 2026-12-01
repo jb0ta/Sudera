@@ -31,7 +31,7 @@ const active = site.formEndpoint !== '' && site.turnstileSiteKey !== '';
     </form>
   </section>
   {active && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
-  <script is:inline define:vars={{ email: site.email }}>
+  <script is:inline define:vars={{ email: site.email, thanks: url('obrigado/') }}>
     const p = new URLSearchParams(location.search);
     const c = p.get('curso') || p.get('assunto');
     if (c) document.getElementById('curso').value = c;
@@ -58,8 +58,8 @@ const active = site.formEndpoint !== '' && site.turnstileSiteKey !== '';
           const j = await r.json().catch(() => ({}));
           if (r.ok && j.ok) {
             form.reset();
-            status.className = 'text-sm text-navy';
-            status.textContent = 'Mensagem enviada. Obrigado, respondemos com brevidade.';
+            location.assign(thanks);
+            return;
           } else {
             throw new Error(String(r.status));
           }
