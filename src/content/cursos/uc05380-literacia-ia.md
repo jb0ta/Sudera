@@ -10,6 +10,7 @@ objetivos:
   - "Reconhecer riscos de privacidade, enviesamento e desinformação"
   - "Avaliar criticamente resultados produzidos por IA"
 proximaData: "A anunciar"
+preco: "Gratuito"
 ordem: 1
 ---
 

@@ -10,6 +10,7 @@ objetivos:
   - "Testar e rever código produzido com IA"
   - "Reconhecer limitações e riscos de segurança"
 proximaData: "A anunciar"
+preco: "Gratuito"
 ordem: 3
 ---
 

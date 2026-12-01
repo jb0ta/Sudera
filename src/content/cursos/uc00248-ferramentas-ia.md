@@ -10,6 +10,7 @@ objetivos:
   - "Aplicar IA a texto, pesquisa e análise de informação"
   - "Verificar e corrigir os resultados obtidos"
 proximaData: "A anunciar"
+preco: "Gratuito"
 ordem: 2
 ---
 
