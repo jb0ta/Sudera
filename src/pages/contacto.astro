@@ -22,7 +22,7 @@ const active = site.formEndpoint !== '' && site.turnstileSiteKey !== '';
       <input type="hidden" name="curso" id="curso" />
       <!-- honeypot: humans leave it empty -->
       <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
-      <label class="flex gap-2 text-xs text-ink/70"><input type="checkbox" required /> <span>Aceito que os meus dados sejam usados para responder a este pedido, nos termos da <a href={url('privacidade/')} class="text-navy underline">política de privacidade</a>.</span></label>
+      <p class="text-xs text-ink/70">Usamos os seus dados apenas para responder a este pedido. Saiba mais na <a href={url('privacidade/')} class="text-navy underline">política de privacidade</a>.</p>
       {active && <div class="cf-turnstile" data-sitekey={site.turnstileSiteKey} data-action="contacto" data-language="pt-PT"></div>}
       {active
         ? <button type="submit" class="btn">Enviar</button>
