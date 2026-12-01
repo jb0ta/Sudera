@@ -18,12 +18,12 @@ import { site } from '../config';
     <p>Exclusivamente para responder ao seu pedido. A base legal é o seu consentimento e, quando pede informação sobre um curso, as diligências pré-contratuais a seu pedido (artigo 6.º, n.º 1, alíneas a) e b), do RGPD). Não enviamos newsletters nem cedemos os seus dados a terceiros para fins comerciais.</p>
 
     <h2 class="text-2xl text-ink">Onde ficam e por quanto tempo</h2>
-    <p>A mensagem é entregue por email na caixa {site.email}. Não guardamos uma cópia numa base de dados. Conservamos os emails pelo tempo necessário para responder e acompanhar o pedido, e no máximo 12 meses após o último contacto, salvo se der origem a uma inscrição.</p>
+    <p>A mensagem é guardada numa base de dados no servidor próprio da Sudera, em Portugal, e enviada por email para a caixa {site.email}. Não guardamos o seu endereço IP. Conservamos estes dados pelo tempo necessário para responder e acompanhar o pedido, e no máximo 12 meses após o último contacto, salvo se der origem a uma inscrição.</p>
 
     <h2 class="text-2xl text-ink">Prestadores envolvidos</h2>
     <ul class="list-disc space-y-1 pl-6">
       <li><strong>Cloudflare Turnstile</strong>: verificação anti-spam no formulário; processa dados técnicos do navegador.</li>
-      <li><strong>Servidor próprio da Sudera</strong> (Portugal): recebe o formulário e reencaminha-o por email, sem o guardar.</li>
+      <li><strong>Servidor próprio da Sudera</strong> (Portugal): recebe o formulário, guarda o pedido numa base de dados e envia-o por email.</li>
       <li><strong>Alojamento de email</strong> (dominios.pt, Portugal): guarda a caixa de correio.</li>
       <li><strong>GitHub Pages</strong>: aloja este site e pode registar dados técnicos de acesso (endereço IP).</li>
     </ul>
