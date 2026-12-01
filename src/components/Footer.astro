@@ -14,10 +14,11 @@ const year = new Date().getFullYear();
     </ul>
     <div class="space-y-1">
       <p>{site.address}</p>
+      <p><a href={`tel:+351${site.phone.replace(/\s/g, '')}`} class="hover:text-white">{site.phone}</a></p>
       <p><a href={`mailto:${site.email}`} class="hover:text-white">{site.email}</a></p>
     </div>
   </div>
   <div class="border-t border-white/10">
-    <p class="container-site py-4 text-xs text-white/50">© {year} Sudera Formação, Lda. · <a href={url('privacidade/')} class="hover:text-white">Política de privacidade</a></p>
+    <p class="container-site py-4 text-xs text-white/50">© {year} Sudera Formação, Lda. · <a href={url('privacidade/')} class="hover:text-white">Política de privacidade</a> · <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener" class="hover:text-white">Livro de Reclamações</a></p>
   </div>
 </footer>

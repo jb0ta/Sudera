@@ -2,22 +2,27 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import CursoCard from '../components/CursoCard.astro';
-import { url } from '../config';
+import { site, url } from '../config';
 
 const cursos = (await getCollection('cursos', ({ data }) => !data.rascunho))
   .sort((a, b) => a.data.ordem - b.data.ordem)
   .slice(0, 3);
+const img = (name: string) => url(`img/${name}.jpg`);
+const tel = `tel:+351${site.phone.replace(/\s/g, '')}`;
 ---
 <Base>
   <section class="bg-white">
-    <div class="container-site py-20">
-      <p class="text-xs uppercase tracking-widest text-accent">Algarve · Tecnologia e IA</p>
-      <h1 class="mt-4 max-w-3xl text-4xl leading-tight sm:text-5xl">Formação prática para quem trabalha com tecnologia — ou vai passar a trabalhar.</h1>
-      <p class="mt-6 max-w-2xl text-lg text-ink/70">Cursos curtos e práticos em tecnologia e inteligência artificial, para profissionais e equipas no Algarve.</p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a href={url('cursos/')} class="btn">Ver cursos</a>
-        <a href={url('empresas/')} class="btn-outline">Formação para empresas</a>
+    <div class="container-site grid items-center gap-10 py-16 lg:grid-cols-2">
+      <div>
+        <p class="text-xs uppercase tracking-widest text-accent">Algarve · Tecnologia e IA</p>
+        <h1 class="mt-4 text-4xl leading-tight sm:text-5xl">Formação prática para quem trabalha com tecnologia — ou vai passar a trabalhar.</h1>
+        <p class="mt-6 text-lg text-ink/70">Cursos curtos e práticos em inteligência artificial, para profissionais e equipas no Algarve.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={url('cursos/')} class="btn">Ver cursos</a>
+          <a href={url('empresas/')} class="btn-outline">Formação para empresas</a>
+        </div>
       </div>
+      <img src={img('sala')} alt="Formador a apresentar numa sala de formação com participantes" width="1600" height="1067" class="aspect-[4/3] w-full object-cover" fetchpriority="high" />
     </div>
   </section>
 
@@ -37,14 +42,52 @@ const cursos = (await getCollection('cursos', ({ data }) => !data.rascunho))
   </section>
 
   {cursos.length > 0 && (
-    <section class="container-site py-8">
-      <div class="flex items-baseline justify-between">
-        <h2 class="text-2xl">Cursos</h2>
-        <a href={url('cursos/')} class="text-sm text-navy hover:underline">Todos os cursos →</a>
-      </div>
-      <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {cursos.map((curso) => <CursoCard curso={curso} />)}
+    <section class="bg-white py-16">
+      <div class="container-site">
+        <div class="flex items-baseline justify-between">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-accent">Inteligência Artificial</p>
+            <h2 class="mt-2 text-3xl">Cursos</h2>
+          </div>
+          <a href={url('cursos/')} class="text-sm text-navy hover:underline">Todos os cursos →</a>
+        </div>
+        <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {cursos.map((curso) => <CursoCard curso={curso} />)}
+        </div>
       </div>
     </section>
   )}
+
+  <section class="container-site grid items-center gap-10 py-20 lg:grid-cols-2">
+    <img src={img('pratica')} alt="Duas pessoas a trabalhar juntas num portátil" width="1200" height="800" class="aspect-[4/3] w-full object-cover" loading="lazy" />
+    <div>
+      <p class="text-xs uppercase tracking-widest text-accent">Como funciona</p>
+      <h2 class="mt-2 text-3xl">Três formatos, o mesmo princípio: aprender a fazer.</h2>
+      <dl class="mt-8 space-y-6">
+        <div>
+          <dt class="font-serif text-lg">Presencial</dt>
+          <dd class="mt-1 text-sm text-ink/70">Turmas pequenas no Algarve, com computador e exercícios em cada sessão.</dd>
+        </div>
+        <div>
+          <dt class="font-serif text-lg">Online</dt>
+          <dd class="mt-1 text-sm text-ink/70">Sessões ao vivo com o formador, para quem não pode deslocar-se.</dd>
+        </div>
+        <div>
+          <dt class="font-serif text-lg">À medida para empresas</dt>
+          <dd class="mt-1 text-sm text-ink/70">Programa ajustado à sua equipa, nas suas instalações ou online.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="-mb-20 border-b border-white/10 bg-navy text-white">
+    <div class="container-site py-20">
+      <h2 class="max-w-2xl text-3xl text-white">Tem uma equipa para formar?</h2>
+      <p class="mt-4 max-w-2xl text-white/80">Diga-nos o que a sua equipa precisa. Respondemos com uma proposta de programa, duração e calendário.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-6">
+        <a href={url('contacto/')} class="inline-block rounded-sm bg-white px-5 py-3 text-sm font-medium tracking-wide text-navy hover:bg-stone">Pedir proposta</a>
+        <a href={tel} class="text-white/90 hover:text-white">ou ligue {site.phone}</a>
+      </div>
+    </div>
+  </section>
 </Base>

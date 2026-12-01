@@ -3,7 +3,7 @@ export const site = {
   descriptor: 'Centro de Formação',
   tagline: 'Formação em Tecnologia e IA · Algarve',
   email: 'geral@sudera.pt', // placeholder until the domain exists
-  phone: '',
+  phone: '966 232 280',
   address: 'Algarve, Portugal',
   // n8n webhook that receives the contact form, e.g. 'https://n8n.itwithus.com/webhook/sudera-contact'.
   // Cloudflare Turnstile SITE key (public; the secret lives only in n8n).

@@ -8,7 +8,8 @@ const active = site.formEndpoint !== '' && site.turnstileSiteKey !== '';
     <div>
       <h1 class="text-4xl">Contacto</h1>
       <p class="mt-4 text-ink/70">Diga-nos o que procura e respondemos com brevidade.</p>
-      <p class="mt-6 text-sm"><a href={`mailto:${site.email}`} class="text-navy hover:underline">{site.email}</a></p>
+      <p class="mt-6 text-sm"><a href={`tel:+351${site.phone.replace(/\s/g, '')}`} class="text-navy hover:underline">{site.phone}</a></p>
+      <p class="mt-1 text-sm"><a href={`mailto:${site.email}`} class="text-navy hover:underline">{site.email}</a></p>
       <p class="mt-1 text-sm text-ink/70">{site.address}</p>
     </div>
     <form id="contacto-form" method="post" action={active ? site.formEndpoint : undefined} class="space-y-4 border border-line bg-white p-6 lg:col-span-2" novalidate={false}>
