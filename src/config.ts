@@ -1,10 +1,10 @@
 export const site = {
   name: 'Sudera',
   descriptor: 'Centro de Formação',
-  tagline: 'Formação em Tecnologia e IA · Algarve',
+  tagline: 'Formação em Tecnologia e Inteligência Artificial',
   email: 'geral@sudera.pt', // placeholder until the domain exists
   phone: '966 232 280',
-  address: 'Algarve, Portugal',
+  address: 'Portugal',
   // Shown on course pages and in the footer. The official co-financing bar (PESSOAS 2030 + Portugal 2030 + EU emblem)
   // must come from the Managing Authority; drop it in public/img/barra-cofinanciamento.png and set the flag.
   // Certified partner that holds the approved PESSOAS 2030 operation. Fill in the name when confirmed.
