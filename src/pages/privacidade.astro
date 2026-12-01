@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config';
+// TODO(José): confirmar NIF/morada da Sudera Formação, Lda. e o prazo de conservação antes do lançamento.
+---
+<Base title="Política de privacidade" description="Como a Sudera trata os dados pessoais enviados pelo site.">
+  <section class="container-site max-w-3xl space-y-6 py-16 text-ink/80">
+    <h1 class="text-4xl text-ink">Política de privacidade</h1>
+    <p class="text-sm text-ink/60">Última atualização: dezembro de 2026</p>
+
+    <h2 class="text-2xl text-ink">Responsável pelo tratamento</h2>
+    <p>Sudera Formação, Lda., {site.address}. Contacto: <a href={`mailto:${site.email}`} class="text-navy underline">{site.email}</a>.</p>
+
+    <h2 class="text-2xl text-ink">Que dados recolhemos</h2>
+    <p>Apenas os dados que nos envia pelo formulário de contacto: nome, email, telefone e empresa (opcionais), a mensagem e, se aplicável, o curso de interesse. Este site não usa cookies de publicidade nem ferramentas de análise.</p>
+
+    <h2 class="text-2xl text-ink">Para que os usamos</h2>
+    <p>Exclusivamente para responder ao seu pedido. A base legal é o seu consentimento e, quando pede informação sobre um curso, as diligências pré-contratuais a seu pedido (artigo 6.º, n.º 1, alíneas a) e b), do RGPD). Não enviamos newsletters nem cedemos os seus dados a terceiros para fins comerciais.</p>
+
+    <h2 class="text-2xl text-ink">Onde ficam e por quanto tempo</h2>
+    <p>A mensagem é guardada numa base de dados no servidor próprio da Sudera, em Portugal, e enviada por email para a caixa {site.email}. Não guardamos o seu endereço IP. Conservamos estes dados pelo tempo necessário para responder e acompanhar o pedido, e no máximo 12 meses após o último contacto, salvo se der origem a uma inscrição.</p>
+
+    <h2 class="text-2xl text-ink">Prestadores envolvidos</h2>
+    <ul class="list-disc space-y-1 pl-6">
+      <li><strong>Cloudflare Turnstile</strong>: verificação anti-spam no formulário; processa dados técnicos do navegador.</li>
+      <li><strong>Servidor próprio da Sudera</strong> (Portugal): recebe o formulário, guarda o pedido numa base de dados e envia-o por email.</li>
+      <li><strong>Alojamento de email</strong> (dominios.pt, Portugal): guarda a caixa de correio.</li>
+      <li><strong>GitHub Pages</strong>: aloja este site e pode registar dados técnicos de acesso (endereço IP).</li>
+    </ul>
+
+    <h2 class="text-2xl text-ink">Os seus direitos</h2>
+    <p>Pode pedir acesso, retificação, apagamento, limitação ou portabilidade dos seus dados, opor-se ao tratamento e retirar o consentimento a qualquer momento, escrevendo para <a href={`mailto:${site.email}`} class="text-navy underline">{site.email}</a>. Tem também o direito de apresentar reclamação à Comissão Nacional de Proteção de Dados (<a href="https://www.cnpd.pt" class="text-navy underline">www.cnpd.pt</a>).</p>
+  </section>
+</Base>
