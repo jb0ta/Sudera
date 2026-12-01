@@ -11,6 +11,7 @@ objetivos:
   - "Avaliar criticamente resultados produzidos por IA"
 proximaData: "A anunciar"
 preco: "Gratuito"
+modalidade: "Online"
 ordem: 1
 ---
 

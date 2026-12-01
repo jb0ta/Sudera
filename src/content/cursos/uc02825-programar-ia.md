@@ -11,6 +11,7 @@ objetivos:
   - "Reconhecer limitações e riscos de segurança"
 proximaData: "A anunciar"
 preco: "Gratuito"
+modalidade: "Online"
 ordem: 3
 ---
 

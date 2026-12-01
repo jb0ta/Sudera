@@ -11,6 +11,7 @@ objetivos:
   - "Verificar e corrigir os resultados obtidos"
 proximaData: "A anunciar"
 preco: "Gratuito"
+modalidade: "Online"
 ordem: 2
 ---
 
