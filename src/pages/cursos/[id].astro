@@ -11,8 +11,25 @@ export async function getStaticPaths() {
 const { curso } = Astro.props;
 const d = curso.data;
 const { Content } = await render(curso);
+const gratuito = d.preco?.toLowerCase() === 'gratuito';
+const courseLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Course',
+  name: d.titulo,
+  description: d.resumo,
+  ...(d.codigo && { courseCode: d.codigo }),
+  inLanguage: 'pt-PT',
+  url: new URL(url(`cursos/${curso.id}/`), Astro.site).href,
+  provider: { '@type': 'EducationalOrganization', '@id': `${Astro.site}#organizacao`, name: `${site.name} - ${site.descriptor}`, url: Astro.site?.href },
+  ...(gratuito && { isAccessibleForFree: true, offers: { '@type': 'Offer', category: 'Free', price: 0, priceCurrency: 'EUR' } }),
+  hasCourseInstance: {
+    '@type': 'CourseInstance',
+    ...(d.modalidade && { courseMode: { Online: 'Online', Presencial: 'Onsite', Misto: 'Blended' }[d.modalidade] }),
+    ...(d.horas && { courseWorkload: `PT${d.horas}H` }),
+  },
+};
 ---
-<Base title={d.titulo} description={d.resumo}>
+<Base title={d.titulo} description={d.resumo} jsonLd={courseLd}>
   <section class="bg-white">
     <div class="container-site py-14">
       <a href={url('cursos/')} class="text-sm text-ink/60 hover:text-navy">← Cursos</a>
