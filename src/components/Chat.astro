@@ -1,0 +1,160 @@
+---
+// Site chat assistant (n8n Chat Trigger + AI Agent).
+// The widget (@n8n/chat, pinned 2.4.2, self-hosted in public/chat/) is ~500 KB gzipped,
+// so it only loads when the visitor opens the chat.
+import { site, url } from '../config';
+const endpoint = site.chatEndpoint;
+const assets = url('chat/2.4.2/');
+---
+{endpoint && (
+  <div id="sudera-chat-root" data-endpoint={endpoint} data-assets={assets}>
+    <button id="sudera-chat-open" type="button" aria-expanded="false" aria-controls="sudera-chat-panel">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Dúvidas? Pergunte aqui</span>
+    </button>
+    <div id="sudera-chat-panel" role="dialog" aria-label="Assistente Sudera" hidden>
+      <button id="sudera-chat-close" type="button" aria-label="Fechar conversa">&times;</button>
+      <div id="sudera-chat-body"></div>
+    </div>
+  </div>
+)}
+
+<style is:global>
+  #sudera-chat-open {
+    position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 9998;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1.1rem; border-radius: 999px;
+    background: #1c2f4a; color: #fff; font: 500 0.9rem/1 inherit;
+    box-shadow: 0 6px 20px rgb(20 32 46 / 0.25); cursor: pointer;
+    border: 2px solid #b5862f;
+  }
+  #sudera-chat-open:hover { background: #14202e; }
+  #sudera-chat-open:focus-visible { outline: 3px solid #b5862f; outline-offset: 3px; }
+  #sudera-chat-open[aria-expanded='true'] { display: none; }
+
+  #sudera-chat-panel {
+    position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 9999;
+    width: min(400px, calc(100vw - 2.5rem)); height: min(600px, calc(100dvh - 2.5rem));
+    border: 1px solid #ddd6c9; border-radius: 6px; overflow: hidden;
+    background: #fff; box-shadow: 0 12px 40px rgb(20 32 46 / 0.3);
+  }
+  #sudera-chat-panel[hidden] { display: none; }
+  #sudera-chat-body { width: 100%; height: 100%; }
+  #sudera-chat-close {
+    position: absolute; top: 0.5rem; right: 0.6rem; z-index: 1;
+    width: 2rem; height: 2rem; border-radius: 999px;
+    background: transparent; color: #f5f2ec; font-size: 1.5rem; line-height: 1; cursor: pointer;
+  }
+  #sudera-chat-close:hover { background: rgb(255 255 255 / 0.12); }
+  #sudera-chat-close:focus-visible { outline: 2px solid #b5862f; }
+  @media (max-width: 640px) {
+    #sudera-chat-panel { right: 0; bottom: 0; width: 100vw; height: 100dvh; border-radius: 0; border: 0; }
+    #sudera-chat-open span { display: none; }
+    #sudera-chat-open { padding: 0.9rem; }
+  }
+
+  /* @n8n/chat theme: Sudera colours and fonts */
+  #sudera-chat-panel {
+    --chat--color--primary: #1c2f4a;
+    --chat--color--primary-shade-50: #14202e;
+    --chat--color--primary--shade-100: #14202e;
+    --chat--color--secondary: #1c2f4a;
+    --chat--color-secondary-shade-50: #14202e;
+    --chat--color-light: #f5f2ec;
+    --chat--color-light-shade-50: #ddd6c9;
+    --chat--color-dark: #14202e;
+    --chat--font-family: 'Inter Variable', system-ui, sans-serif;
+    --chat--border-radius: 6px;
+    --chat--header--background: #1c2f4a;
+    --chat--header--color: #f5f2ec;
+    --chat--header--padding: 1rem 3rem 1rem 1rem;
+    --chat--heading--font-size: 1.25rem;
+    --chat--subtitle--font-size: 0.85rem;
+    --chat--subtitle--line-height: 1.4;
+    --chat--message--font-size: 0.95rem;
+    --chat--message--padding: 0.7rem 0.9rem;
+    --chat--message--bot--background: #fff;
+    --chat--message--bot--color: #14202e;
+    --chat--message--bot--border: 1px solid #ddd6c9;
+    --chat--message--user--background: #1c2f4a;
+    --chat--message--user--color: #fff;
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const root = document.getElementById('sudera-chat-root');
+    if (!root) return;
+    const openBtn = document.getElementById('sudera-chat-open');
+    const closeBtn = document.getElementById('sudera-chat-close');
+    const panel = document.getElementById('sudera-chat-panel');
+    const assets = root.dataset.assets;
+    let state = 'idle'; // idle | loading | ready | failed
+
+    const showError = () => {
+      document.getElementById('sudera-chat-body').innerHTML =
+        '<p style="padding:3.5rem 1.25rem 1rem;color:#14202e">O assistente não está disponível neste momento. ' +
+        'Escreva-nos para <a href="mailto:geral@sudera.pt" style="color:#1c2f4a;text-decoration:underline">geral@sudera.pt</a> ' +
+        'ou use o <a href="/contacto/" style="color:#1c2f4a;text-decoration:underline">formulário de contacto</a>.</p>';
+    };
+
+    const load = () => {
+      state = 'loading';
+      const css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = assets + 'style.css';
+      document.head.appendChild(css);
+      const js = document.createElement('script');
+      js.src = assets + 'chat.bundle.umd.js';
+      js.onload = () => {
+        try {
+          window.N8nChat.createChat({
+            webhookUrl: root.dataset.endpoint,
+            target: '#sudera-chat-body',
+            mode: 'fullscreen',
+            loadPreviousSession: false,
+            showWelcomeScreen: false,
+            enableStreaming: true,
+            defaultLanguage: 'en',
+            initialMessages: [
+              'Olá. Sou o assistente da Sudera.',
+              'Posso ajudar a escolher um curso ou explicar os formatos. Não partilhe dados pessoais nesta conversa.',
+            ],
+            i18n: {
+              en: {
+                title: 'Assistente Sudera',
+                subtitle: 'Respostas automáticas sobre os nossos cursos.',
+                footer: '',
+                getStarted: 'Nova conversa',
+                inputPlaceholder: 'Escreva a sua pergunta…',
+                closeButtonTooltip: 'Fechar',
+              },
+            },
+          });
+          state = 'ready';
+        } catch (e) {
+          state = 'failed';
+          showError();
+        }
+      };
+      js.onerror = () => { state = 'failed'; showError(); };
+      document.body.appendChild(js);
+    };
+
+    const open = () => {
+      panel.hidden = false;
+      openBtn.setAttribute('aria-expanded', 'true');
+      if (state === 'idle') load();
+      closeBtn.focus();
+    };
+    const close = () => {
+      panel.hidden = true;
+      openBtn.setAttribute('aria-expanded', 'false');
+      openBtn.focus();
+    };
+
+    openBtn.addEventListener('click', open);
+    closeBtn.addEventListener('click', close);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) close(); });
+  })();
+</script>

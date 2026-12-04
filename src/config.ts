@@ -16,6 +16,8 @@ export const site = {
   // The form goes live only when BOTH are set.
   formEndpoint: 'https://n8n.itwithus.com/webhook/sudera-contact',
   turnstileSiteKey: '0x4AAAAAAGbsVXWZuW5f2KoG',
+  // n8n Chat Trigger (embedded mode). Empty string hides the chat button.
+  chatEndpoint: 'https://n8n.itwithus.com/webhook/84987940-0e00-457e-b18c-e4faefdefc78/chat',
 };
 
 export const nav = [
